@@ -85,7 +85,7 @@ Status values: OK, HOLD (do not build until confirmed - only the heated probe no
 - 22 AWG solid U-kit: the 4 flat wires under the ESP32 (FJ1-FJ4) and the short breadboard hops; BMP280 links on the module.
 - Silicone 22 AWG, red/black only (signals tape-coded): every 12 V lead and the NTC runs. The rule also asks silicone for the
   BMP280 / MPU6050 runs longer than 20 cm - taken literally that FAILS the stock (base build needs ~2.7 m red of the 2.0 m bought).
-- DEVIATION FROM THE RULE - APPROVED BY THE TEAM ON 31 OCT 2026: the ACTIVE plan in `Wiring/wire_list.csv` (column `stock`) runs the BMP280
+- DEVIATION FROM THE RULE - DECIDED ON 31 OCT 2026: the ACTIVE plan in `Wiring/wire_list.csv` (column `stock`) runs the BMP280
   (W32-W35) and MPU6050 (W42-W45) leads on two chained 30 cm M-F jumpers each (column `literal_rule_stock` keeps the silicone
   version). Active plan: PASS for the base build and with the optional parts. The heated probe (HOLD) would still need
   ~0.6 m more red silicone. `make_wiring_guide.py` prints both budgets; the guide has a budget page.

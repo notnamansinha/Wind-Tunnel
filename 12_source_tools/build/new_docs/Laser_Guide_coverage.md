@@ -165,5 +165,5 @@ All embedded sheets are vector (pymupdf show_pdf_page, clipped to the drawing fr
 - Drawing sheets 9-36 title blocks give MATERIAL '3 mm clear cast acrylic' for every M part (acrylic build); the chosen build cuts all but M13-M15 from 3 mm MDF (CUTTING_LIST.csv). Flagged on every M-part drawing page.
 - ENGRAVE layer: 04 README says 'ENGRAVE is optional'; READ_ME_FIRST says 'Please DO it on the MDF'. Guide follows READ_ME_FIRST (engrave, or pencil FLOW -> before removing the pieces).
 - M29 narrow tongue: drawing sheet 35 dimension says 67 mm (spec simple_dims label), the outline / DXF is 66.4 mm (x 3.3 to 69.7). Guide uses 66.4 mm.
-- Printed parts: drawing sheets 37-48 say PETG; the team has only PLA (assembly manual says PLA). Not a laser item; noted for the other agent.
+- Printed parts: drawing sheets 37-48 say PETG; I have only PLA (assembly manual says PLA). Not a laser item; noted for the other agent.
 - M20 step: assembly-manual parts index says C7, the Part A pages also fit it dry in A11; guide gives 'A11 (dry fit), C7'.

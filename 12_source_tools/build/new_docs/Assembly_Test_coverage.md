@@ -229,7 +229,7 @@ Listed for the other agents (not in my PDFs):
 1. **Splice plates M04:** Build Guide 4.1 says "underneath"; the old manual and the spec (M04 origin Z = 3 mm, on top of the 3 mm base) say ON TOP. Used ON TOP (A2).
 2. **Screen edges:** Build Guide p18 "trim the edges after tightening"; old manual A13 "each 150 x 150 mm net lies inside the bolt holes - nothing to trim". Kept the manual.
 3. **Cell screws:** Build Guide F07 "cell's thread, likely M4; M3 / M4 / M5 all pass the Ø5.5 slots"; manual "M4 x 12 + standard Ø9 washer; a bigger washer or an M5 head can touch P13"; spec thread M4. Kept the manual.
-4. **Print material:** Build Guide section 3 table says PETG for P03, P06-P14 (P10 PETG, 4 walls, 100 % infill) and PLA only for P04 (0.12 mm layers), P05, P15; manual B1 + the print plates are PLA only (the team has only PLA). Kept PLA - the print-settings owner should confirm.
+4. **Print material:** Build Guide section 3 table says PETG for P03, P06-P14 (P10 PETG, 4 walls, 100 % infill) and PLA only for P04 (0.12 mm layers), P05, P15; manual B1 + the print plates are PLA only (I have only PLA). Kept PLA - the print-settings owner should confirm.
 5. **Number of print plates:** Build_Roadmap Day 2 "print the 3 plates"; `Print_Plates_Kobra_Neo_2` and B1 have 2 plates. Used 2 (TM 3).
 6. **Cd uncertainty:** old manual E4 "about ±20 % (k = 2)"; Calibration doc / measurement_chain "±19 % (18.8-19.1 %)". Used ±19 %.
 7. **P07 inserts order:** Build Guide 4.6 presses them after gluing the blocks to the walls; manual B3 presses them first, on the bench. Kept B3.

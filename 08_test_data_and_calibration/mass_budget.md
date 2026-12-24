@@ -1,6 +1,6 @@
 > **Working notes from the bench, kept as they were written.** Some numbers here are early estimates. The final values are
-> in the main README (Steps 26 to 29): (6.1 ± 0.4) m/s at full fan (3037 rpm), 0.00201 (m/s)/rpm, cube drag 3.96 mN,
-> calibration −293 800 counts per newton. Paths refer to our original project folder. In this repository:
+> in the main README (Steps 23 to 26): (6.1 ± 0.4) m/s at full fan (3037 rpm), 0.00201 (m/s)/rpm, cube drag 3.96 mN,
+> calibration −293 800 counts per newton. Paths refer to my original project folder. In this repository:
 > `NEW_BringUp_Tests/logs/` is `08_test_data_and_calibration/raw_bench_logs_15-17Nov2026/`; `src/main.cpp` and its
 > `platformio.ini` are in `06_firmware/bring_up_test_firmware/`; `bringup.py`, `analyze.py` and the other bench scripts are in
 > `07_logger_and_analysis/bench_tools/`; `Logger/` is `07_logger_and_analysis/logger/`; `_firmware_backups/` is
@@ -20,7 +20,7 @@
   - "As printed" is a slicer-style estimate on the plate geometry in its print orientation. Each layer is cut and rasterised at 0.04-0.09 mm. Perimeters = walls x 0.40 mm line, top / bottom skin = 0.8 mm, the rest = infill %.
   - Walls, infill and layer height come from `PRINT_SETTINGS.csv`. Top / bottom is not in the CSV, so 0.8 mm is assumed. The sliced volume matches the STL volume within 1 %.
   - Expect about +/-10 % against a real slicer (line width, overlap, extrusion multiplier). Supports are not counted.
-- **Print material:** `PRINT_SETTINGS.csv` still says PETG for most parts, but the team printed everything in PLA (both Kobra plates are PLA plates), so PLA is used throughout.
+- **Print material:** `PRINT_SETTINGS.csv` still says PETG for most parts, but I printed everything in PLA (both Kobra plates are PLA plates), so PLA is used throughout.
 - **Bought parts:** datasheet or listing values, or simple geometry. All are marked "estimate" in the CSV.
 - **Not counted:** glue and tape (the build is fully glued, no screws), wiring to the bench, the breadboards and ESP32, the LCD and the lab supply.
 

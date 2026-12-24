@@ -40,8 +40,8 @@ Order check: **0 shortfall(s)**, 2 warning(s), 1 HOLD note(s) - see the last sec
 | Arctic P12 Pro ACFAN00305A | 1 | TO ORDER | Amazon.in, Rs 779.00 (listing 31-Oct) - for FAN1 - FAN1. Sold by Clicktech Retail, M.R.P. Rs 1,999. |
 | LM2596 | 2 | TO ORDER | Amazon.in, Rs 196.00 (listing 31-Oct) - for U2, U9 OPTIONAL - U2 (5V_AUX) + U9 (optional SG90 supply). Electronic Spices, pack of 1 each; 3-40 V in, 1.5-35 V out; seller Clicktech Retail. |
 | BMP280 GY-BMP280 6-pin, pack of 2 (Robodo BE0033) | 1 pack of 2 | TO ORDER | Amazon.in, Rs 111.00 (listing 31-Oct) - for U5, U10 - U5 (settling-chamber pod, 0x76) + U10 (balance box, 0x77): the 2nd sensor makes the airspeed pair (R3.2), so no anemometer is needed. Purple 6-pin board VCC/GND/SCL/SDA/CSB/SDO checked on the listing photos. Free delivery Thu 5 Nov. |
-| 4-ch bidirectional level converter (10 k pull-ups) | 1 | TO ORDER | Robu.in, Rs 39.00 (listing 31-Oct) - for U3 - U3. SKU 16919. The page text does not state the pull-up value (10 k per the team). |
-| 2N2222A (ALJ, E-B-C) | 1 | TO ORDER | Robu.in, Rs 2.37 (listing 31-Oct) - for Q1 - Q1. 2N2222A-338 ALJ TO-92, SKU R217530. Pinout not on the page: E-B-C per the team, check with a meter. |
+| 4-ch bidirectional level converter (10 k pull-ups) | 1 | TO ORDER | Robu.in, Rs 39.00 (listing 31-Oct) - for U3 - U3. SKU 16919. The page text does not state the pull-up value (10 k from my notes). |
+| 2N2222A (ALJ, E-B-C) | 1 | TO ORDER | Robu.in, Rs 2.37 (listing 31-Oct) - for Q1 - Q1. 2N2222A-338 ALJ TO-92, SKU R217530. Pinout not on the page: E-B-C from my notes, check with a meter. |
 | metal-film resistor 1 k | 1 | TO ORDER | Robu.in, Rs 0.39 (listing 31-Oct) - for R1 - 0.25 W 1 %, sold singly, SKU 582209. |
 | metal-film resistor 10 k | 4 | TO ORDER | Robu.in, Rs 1.56 (listing 31-Oct) - for R2, R3, R6, R9 HOLD - 0.25 W 1 %, sold singly, SKU 582314. |
 | metal-film resistor 4.7 k | 4 | TO ORDER | Robu.in, Rs 1.40 (listing 31-Oct) - for R7 HOLD, R4 DNP, R5 DNP, R10 DNP, R11 DNP - 0.25 W 1 %, sold singly, SKU 582448. |

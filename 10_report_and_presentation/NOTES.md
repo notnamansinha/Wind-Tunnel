@@ -11,8 +11,8 @@
 
 ## Status (20 Nov 2026)
 - This public copy names only the author (no student IDs).
-- Team's 4 photos used (report Fig. 5, 17, 18 and title page; slide 1 and 15): `report/photos/test_section_overview.jpg`,
-  `test_section_cube.jpg`, `esp32_lcd.jpg`, `force_balance.jpg` (resized, EXIF stripped). No team photo (dropped at the user's request, 20 Nov).
+- My 4 photos used (report Fig. 5, 17, 18 and title page; slide 1 and 15): `report/photos/test_section_overview.jpg`,
+  `test_section_cube.jpg`, `esp32_lcd.jpg`, `force_balance.jpg` (resized, EXIF stripped).
 - Appendix A is a spec list only; no internet part images (no clear free-licence ones found).
 
 ## Rebuild

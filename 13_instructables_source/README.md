@@ -8,4 +8,6 @@ The scripts that build the guide on Instructables and the README of this reposit
 - `process_photos.py`, `make_video.py`: the edited photos (metadata removed) and the demo video with sound.
 - `make_attachments.py`, `bom_fixes.py`: the single files and the BOM CSV.
 - `step_analysis.py`: the drag analysis (also in `07_logger_and_analysis`).
-- `Instructable_Text.md`: the whole guide as plain Markdown.
+- `Instructable_Text.md`: the page source of the live Instructable, as plain Markdown: the 28-step layout of December 2026, with first-person text, jump links and the corrected pictures.
+
+The `content_*.py` and build scripts above produced the earlier 32-step version of the page (November 2026). `Instructable_Text.md` is now the page source; `patch_images.py` and `make_all_tables.py` reproduce the corrected pictures it uses.

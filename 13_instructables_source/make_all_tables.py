@@ -23,7 +23,7 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph, Table, TableStyle
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parent
 OUT = HERE / "images"
 OUT.mkdir(exist_ok=True)
 
@@ -129,8 +129,8 @@ def laser():
            "M22": "saddle S5", "M25": "fan plate", "M28": "balance-box sides", "M29": "balance-box cover",
            "M30": "balance-box end plates"}
     rows = []
-    for f, mat in ((ROOT / "02_Laser_Cutting/MDF_3mm/CUTTING_LIST.csv", "body"),
-                   (ROOT / "02_Laser_Cutting/MDF_3mm/acrylic_windows/CUTTING_LIST.csv", "clear")):
+    for f, mat in ((ROOT / "12_source_tools/Laser_Cutting/MDF_3mm/CUTTING_LIST.csv", "body"),
+                   (ROOT / "12_source_tools/Laser_Cutting/MDF_3mm/acrylic_windows/CUTTING_LIST.csv", "clear")):
         for r in csv.DictReader(open(f, encoding="utf-8")):
             rows.append([r["part"], r["qty"], size_mm(r["size_mm"]), mat, loc[r["part"]]])
     rows.sort(key=lambda r: int(r[0][1:]))
@@ -138,7 +138,7 @@ def laser():
     table_png("tbl_laser_cut_list", "Laser-cut parts: 26 designs, %d pieces, 3 mm acrylic" % n,
               "Size = bounding box of the flat part. Part numbers are not engraved; label them as they come off the bed.",
               ["Part", "Qty", "Size", "Sheet", "Where it goes"], rows, [14, 11, 42, 16, 87],
-              foot="Body: 41 pieces on eight A3 sheets (we used 3 mm red cast acrylic; 3 mm MDF also works). Clear: M13, 2 × M14 and "
+              foot="Body: 41 pieces on eight A3 sheets (I used 3 mm red cast acrylic; 3 mm MDF also works). Clear: M13, 2 × M14 and "
                    "M15 on one 340 mm × 240 mm piece of 3 mm clear cast acrylic. Total 0.55 m² of sheet and about 26.8 m of cut.")
 
 
@@ -152,10 +152,10 @@ def prints():
     note = {"P03": "tape-shim the 13.5 mm slot if loose", "P04": "Ø2.2 mm × 5 mm socket, slip fit on the sting",
             "P05": "tree support; clear the socket with a 2.2 mm drill", "P06": "Ø6.4 mm bore", "P07": "M3 × 6 heat-set insert",
             "P08": "Ø2.05 mm sting socket, CA glue", "P09": "GY-521 hot-glued on", "P10": "print 2; airtight, glue bead all round",
-            "P11": "not needed in our build", "P12": "tape the stem if loose", "P13": "2 × M3 × 6 heat-set inserts",
+            "P11": "not needed in my build", "P12": "tape the stem if loose", "P13": "2 × M3 × 6 heat-set inserts",
             "P14": "sand the lips if tight", "P15": "spins on a Ø2 mm rod"}
     rows = []
-    for r in csv.DictReader(open(ROOT / "03_3D_Printing/PRINT_SETTINGS.csv", encoding="utf-8")):
+    for r in csv.DictReader(open(ROOT / "04_3d_printing/PRINT_SETTINGS.csv", encoding="utf-8")):
         pid = r["part"]
         layer = "0.20 mm" if plate[pid] == "1" else "0.16 mm"          # as printed: one setting per plate
         infill = "100 %" if pid in ("P08", "P10", "P15") else "20 %" if pid in ("P04", "P05") else "60 %"
@@ -252,9 +252,9 @@ def rules():
         ["Fan", "fan area / test-section area = 2 to 3 (eq. 20, 21)", "2", "2.19 on the Ø117 mm opening"],
         ["Design speed", "air speed in the test section", "5 m/s", "5 m/s target; (6.1 ± 0.4) m/s measured"],
     ]
-    table_png("tbl_design_rules", "Design rules from the KTH thesis, and what we built",
+    table_png("tbl_design_rules", "Design rules from the KTH thesis, and what I built",
               "Baydono and Sleiman, Portable wind tunnel design, KTH 2024. Equation numbers are the thesis's.",
-              ["Section", "Rule", "Thesis example", "Our tunnel"], rows, [28, 66, 42, 66])
+              ["Section", "Rule", "Thesis example", "My tunnel"], rows, [28, 66, 42, 66])
 
 
 def troubleshoot():
@@ -272,7 +272,7 @@ def troubleshoot():
         ["Air speed lower than expected", "a lid port left open, lid seams not taped", "seal all three ports and the seams"],
         ["Thermistor 2 °C to 3 °C high", "bead next to the LM2596 on the breadboard", "bead moved into the lid port"],
     ]
-    table_png("tbl_troubleshooting", "Faults we hit on the bench, and how we fixed them",
+    table_png("tbl_troubleshooting", "Faults I hit on the bench, and how I fixed them",
               "All of these happened between 15 and 17 November 2026 and are in the raw logs.",
               ["Symptom", "Cause", "Fix"], rows, [64, 66, 70])
 
@@ -281,19 +281,19 @@ def troubleshoot():
 def constraints():
     rows = [
         ["Fit on a desk; one person carries it", "course brief", "690 mm × 240 mm footprint, about 2.4 kg"],
-        ["Use a fan we can buy", "only part we could not make", "Arctic P12 Pro, Ø117 mm opening: the whole tunnel is sized from it"],
+        ["Use a fan I can buy", "only part I could not make", "Arctic P12 Pro, Ø117 mm opening: the whole tunnel is sized from it"],
         ["Reach at least 5 m/s in the test section", "thesis design speed", "pass mark 5.25 m/s; fan and losses checked first (next steps)"],
         ["Small budget for bought parts", "about ₹2000 target", "flat acrylic panels, drinking straws, insect net; final order ₹2660"],
         ["About 1.5 weeks from parts to tests", "course timeline", "straight-walled contraction and diffuser, glue instead of a jig"],
         ["Laser bed 400 mm × 300 mm, A3 sheet", "university lab", "base in three pieces with splice plates; largest part 320 mm × 240 mm"],
         ["Printer bed 220 mm × 220 mm, PLA only", "Kobra 2 Neo, lab stock", "13 parts on two plates, all PLA settings"],
-        ["Use the 1 kg load cell we own", "no budget for a 100 g cell", "slotted mounts that fit any bar cell; resolution checked in Step 6"],
+        ["Use the 1 kg load cell I own", "no budget for a 100 g cell", "slotted mounts that fit any bar cell; resolution checked in Step 5"],
         ["No anemometer or Pitot tube", "not available", "pressure pair, two reference bodies, fan-speed scaling"],
         ["Measure drag on a 12 mm model", "test object", "blockage 2.9 %, model in the uniform core"],
         ["Clear view of the model", "flow visualisation", "all four test-section walls in clear acrylic"],
         ["Units on every dimension", "instructor's rule", "all sizes in mm, written on every drawing"],
     ]
-    table_png("tbl_constraints", "What we had to design around",
+    table_png("tbl_constraints", "What I had to design around",
               "Each constraint fixed part of the design before any calculation.",
               ["Constraint", "Why", "What it decided"], rows, [62, 44, 96])
 
@@ -339,7 +339,7 @@ def loss_cases():
 
 
 def cfd_grid():
-    d = json.load(open(ROOT / "06_Simulations/1_Airflow_and_Fan/CFD/CFD_results.json", encoding="utf-8"))
+    d = json.load(open(ROOT / "09_simulations/1_Airflow_and_Fan/CFD/CFD_results.json", encoding="utf-8"))
     c, g, pr = d["cases"], d["grids"], d["predictions"]
     rows = []
     for k in ("2.0", "1.4", "1.0"):
@@ -364,7 +364,7 @@ def cfd_grid():
 def predicted_vs_measured():
     rows = [
         ["Air speed at 3037 rpm", "6.35 m/s (1-D), 6.27 m/s (CFD), both scaled to 3037 rpm", "(6.1 ± 0.4) m/s", "4 % below the loss model; the measured value rests on textbook drag coefficients and the 1.00 g mass"],
-        ["Load-cell scale", "218 982 counts/N (assumed 1.0 mV/V)", M + "293 800 counts/N", "our cell is about 1.3 mV/V; sign depends on wiring"],
+        ["Load-cell scale", "218 982 counts/N (assumed 1.0 mV/V)", M + "293 800 counts/N", "my cell is about 1.3 mV/V; sign depends on wiring"],
         ["Noise of one reading, fan off", "25 counts (0.12 mN)", "about 60 counts (0.20 mN)", "2.4 times in counts, 1.7 times in force"],
         ["Noise of one reading, fan on", "26 counts; limit 62 counts", "about 120 counts (0.41 mN)", "target missed: one-reading SNR about 10 at full fan (model 29); 20 s averages recover it"],
         ["Zero drift", "10 counts/min (assumed)", "0.013 mN/min (4 counts/min)", "better than assumed"],
@@ -377,7 +377,7 @@ def predicted_vs_measured():
         ["Smallest steady test speed", "SNR ≥ 5 down to 2.6 m/s (one reading)", "tested down to 3.9 m/s (1964 rpm)", "lower speeds not tried"],
     ]
     table_png("tbl_predicted_vs_measured", "Before and after: model predictions against bench measurements",
-              "Predictions from our measurement-chain model (written before the parts arrived); measurements from the logs of 15 to 17 November 2026.",
+              "Predictions from my measurement-chain model (written before the parts arrived); measurements from the logs of 15 to 17 November 2026.",
               ["Quantity", "Predicted", "Measured", "Comment"], rows, [42, 50, 44, 68])
 
 
@@ -421,11 +421,11 @@ def spice():
          "1 A current limit on the bench supply is ample"],
         ["11 Switch-on surge", "fuse I²t 65 % of melting (worst case); fan node 11.5 V; overshoot 11.6 V", "pass",
          "design had a fuse; the final build relies on the supply's current limit"],
-        ["09, 10 Cross-check", "decks 01 (fan PWM driver) and 04 (heated probe) re-run in LTspice", "agree within 0.1 %", "both for parts we did not fit"],
+        ["09, 10 Cross-check", "decks 01 (fan PWM driver) and 04 (heated probe) re-run in LTspice", "agree within 0.1 %", "both for parts I did not fit"],
     ]
-    table_png("tbl_spice_checks", "Circuit simulations: what we checked and what changed because of it",
+    table_png("tbl_spice_checks", "Circuit simulations: what I checked and what changed because of it",
               "ngspice 47 and LTspice; manufacturer models for the 2N2222A, BSS138 (onsemi and Fairchild) and 1N5822. "
-              "Deck 04 (heated probe) covered a sensor we did not fit.",
+              "Deck 04 (heated probe) covered a sensor I did not fit.",
               ["Deck", "Result", "Verdict", "What it changed"], rows, [38, 72, 22, 72])
 
 
@@ -449,7 +449,7 @@ def wokwi():
     rows = [
         ["Fan PWM", "25.000 kHz (median period 40.000 µs over 466 739 periods); duty ramps 0 % to 50 % at the designed 20 %/s", "pass"],
         ["Tach", "mock fan at 100 Hz read as 3000 rpm (2 pulses per turn)", "pass"],
-        ["HX711 timing", "every read exactly 25 clock pulses; with 5 µs pulses some came out at 4.53 µs, so we changed to 6 µs "
+        ["HX711 timing", "every read exactly 25 clock pulses; with 5 µs pulses some came out at 4.53 µs, so I changed to 6 µs "
          "(5.76 µs minimum, 7.23 µs maximum, far below the 50 µs power-down limit)", "fixed"],
         ["Drag steps", "mock HX711 producing the predicted cube drag at 4.00 m/s, 5.00 m/s and 6.27 m/s: read 311.8, 475.0 and 749.8 counts "
          "against 307.3, 480.1 and 755.0 expected; 0 protocol errors", "pass"],
@@ -490,9 +490,9 @@ def limitations():
         ["NTC uncalibrated; BMP180 absolute accuracy about ±1 hPa", "density uncertainty about 0.2 %",
          "BMP180 used for density; pressure differences only", "two-point NTC calibration"],
     ]
-    table_png("tbl_limitations", "Limitations, what they do to the results, and how we handled them",
-              "Every limitation we know of in the finished tunnel and its data.",
-              ["Limitation", "Effect on our results", "How we worked around it", "How to fix it"], rows, [50, 44, 62, 44], bold_first=False)
+    table_png("tbl_limitations", "Limitations, what they do to the results, and how I handled them",
+              "Every limitation I know of in the finished tunnel and its data.",
+              ["Limitation", "Effect on my results", "How I worked around it", "How to fix it"], rows, [50, 44, 62, 44], bold_first=False)
 
 
 def improvements():
@@ -511,9 +511,9 @@ def improvements():
         ["140 mm fan with an 85 mm test section", "tunnel size", "17 mm model, Re ≈ 6500 at 6 m/s", "high (new tunnel)"],
         ["Hot-wire traverse of the test section", "flow quality known only from CFD", "measured uniformity and turbulence level", "medium (borrow a probe)"],
     ]
-    table_png("tbl_improvements", "Improvements we could not make, with rough numbers",
+    table_png("tbl_improvements", "Improvements I could not make, with rough numbers",
               "Reynolds number = air speed × model size / kinematic viscosity, with a kinematic viscosity of 1.58 × 10[[sup]]" + M + "5[[/sup]] m²/s (air at 27 °C). "
-              "Gains are estimates from our own data and models.",
+              "Gains are estimates from my own data and models.",
               ["Improvement", "What it fixes", "Expected gain", "Effort"], rows, [58, 46, 62, 34], bold_first=False)
 
 
@@ -576,7 +576,7 @@ def wire_rows():
 def wire_list():
     G, rows = wire_rows()
     table_png("tbl_wire_list", "Wire by wire: the finished tunnel",
-              "Hole positions are those on our two boards. Our top board is turned round, so its columns count from right to left: the ESP32's "
+              "Hole positions are those on my two boards. My top board is turned round, so its columns count from right to left: the ESP32's "
               "VIN pin is in hole h37 and EN in h23. On the bottom board its 3V3 pin is in column 24 and D23 in column 38. If your boards sit "
               "any other way, wire by pin name (From / To columns).",
               ["Wire", "From", "To", "Wire type"], rows, [20, 70, 82, 30], group_rows=G,

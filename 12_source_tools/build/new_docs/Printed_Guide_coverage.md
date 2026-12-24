@@ -157,7 +157,7 @@ each piece matched to `single_parts/plate_manifest.json` by its bounding box, ma
 
 ## Conflicts found (not resolved in the design files)
 
-1. Material: PRINT_SETTINGS.csv, the 05_3D_Printing README table, Build Guide section 3 ("PETG unless noted") and the drawing sheets (MATERIAL PETG, "3D print in PETG") say PETG for 10 parts. The plates README says PLA only (team has only PLA, 4 Nov 2026). The guide follows PLA. Page 5 and each drawing page header say so.
+1. Material: PRINT_SETTINGS.csv, the 05_3D_Printing README table, Build Guide section 3 ("PETG unless noted") and the drawing sheets (MATERIAL PETG, "3D print in PETG") say PETG for 10 parts. The plates README says PLA only (I have only PLA, 4 Nov 2026). The guide follows PLA. Page 5 and each drawing page header say so.
 2. P10 BMP280 orientation: plates README says foam tape on the board's back, chip FACING the tap. Drawing sheet 44 (spec text) says chip AWAY from the tap. Build Guide 4.11 says "centred in the pod". The guide follows the README (the later fit-check note), but the embedded sheet on page 29 still says the opposite.
 3. J1 +Y middle bolt: README offers "head downstream, nut upstream" as an equal alternative. Build Guide 4.9 says head upstream leaves 3.5 mm to the pod but only 1.8 mm with the nut there. The guide gives head upstream first and the README alternative in brackets.
 4. Note text inside the drawing sheets lacks mm in places (titles "Model B - sphere Ø13.541", "Calibration pulley Ø24"; notes like "Ø2 rod", "socket Ø2.2 x 5", "Ø11.8 in a Ø12 hole", "Groove Ø20", "Z 120"). Every dimension label on the sheets has mm. The sheets are embedded unchanged.
