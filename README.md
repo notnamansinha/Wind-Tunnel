@@ -320,7 +320,7 @@ The fan choice holds: scaled to my measured 3037 rpm, the CFD gives 6.27 m/s aga
 <sub><a href="#contents">Back to the contents</a></sub>
 
 
-## Step 5: Can a 1 kg Load Cell Sense 4 mN?
+## Step 5: Can the Balance Sense 4 Millinewtons?
 
 A 1 kg load cell measuring a few millinewtons sounds like a bad match, so before committing to it I worked out whether the signal would rise above the noise.
 

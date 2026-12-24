@@ -237,7 +237,7 @@ I also threw away two earlier sets of runs and one single run. In one set a nume
 ### What it told me
 The fan choice holds: scaled to my measured 3037 rpm, the CFD gives 6.27 m/s against the (6.1 ± 0.4) m/s I measured, about 3 % apart. The loss model was a little optimistic. The diffuser stall suggests a smaller angle, rounded corners or a curved wall would recover more pressure. I kept 5° because a 4° diffuser would have made the tunnel about 40 mm longer, and the speed margin was already comfortable.
 
-## Step 5: Can a 1 kg Load Cell Sense 4 mN?
+## Step 5: Can the Balance Sense 4 Millinewtons?
 ![Predicted cube drag and signal-to-noise ratio against fan duty](../images/tbl_force_snr.png)
 ![Predictions made before building, against the bench measurements](../images/tbl_predicted_vs_measured.png)
 
