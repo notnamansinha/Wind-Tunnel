@@ -34,7 +34,7 @@ section,item,qty,vendor,vendor_id_or_SKU,price_inr_31Oct2026,link,in_final_build
 4 Electronics,green HX711 module 4 pins VCC/SCK/DT/GND,1 pcs,Owned,,,,yes,U4.
 4 Electronics,GY-521 MPU6050,1 pcs,Owned,,,,yes,U6.
 4 Electronics,SG90 (optional),1 pcs,Owned,,,,"no (optional, not fitted)",Optional servo; not fitted in the finished tunnel.
-4 Electronics,830-point breadboard,2 pcs,Owned,,,,yes,The ESP32 straddles both boards (Step 22).
+4 Electronics,830-point breadboard,2 pcs,Owned,,,,yes,The ESP32 straddles both boards (Step 19).
 4 Electronics,"1 kg bar load cell (80 x 12.7 x 12.7, red/black/green/white)",1 pcs,Owned,,,,yes,"LC1. Identified: 1 kg bar cell, red E+, black E-, green S+, white S-; caliper values not needed: P03 / P08 are UNIVERSAL"
 3 Fasteners + consumables,"M3/M4 screws, nuts, washers",1 stock,Owned,,,,yes,Supplies lists the screws you need (and the ones you only need if you bolt instead of gluing).
 3 Fasteners + consumables,glue,1 stock,Owned,,,,yes,
